@@ -8,3 +8,9 @@ body{overflow-wrap:break-word}
 .lab svg text{fill:#173332}
 .skip{background:var(--paper);color:var(--ink)}
 @media(prefers-color-scheme:dark){input[type=number]{background:#152722;color:var(--ink);border-color:#75938c}button{color:#0f1d1a}}
+.lab-control{display:grid;grid-template-columns:max-content minmax(120px,360px) 6ch;gap:16px;align-items:center}
+.lab-control input[type=range]{margin:0;width:100%}
+.lab-control output{font-variant-numeric:tabular-nums;text-align:right}
+.lab svg text{font-size:18px}
+.lab-result{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.lab-control{grid-template-columns:1fr 6ch;gap:8px}.lab-control input{grid-row:2;grid-column:1/-1}.lab svg text{font-size:22px}}

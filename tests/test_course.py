@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from tools.advanced_content import lessons
-from tools.build_course import DATA
+from tools.build_course import DATA, LAB_CONTROLS
 from tools.check_course import PageInfo, check_link, check_structure, contrast
 from tools.core_expansion import CORE
 from tools.course_data import advanced_quiz, numeric_answer, parse_rows, validate_content
@@ -74,6 +74,57 @@ class ContentValidationTests(unittest.TestCase):
             tables[3][0][index] = value
             with self.subTest(value=value), self.assertRaises(ValueError):
                 validate_content(*tables)
+
+
+class IntroLessonTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = {row[0]: row for row in parse_rows(DATA, 20, optional=2)}
+
+    def test_advanced_problems_from_given_quantities(self):
+        expected = {
+            ("00", 1): (2000 - 400) / 800,         # signed motion, not path length
+            ("00", 2): -3 * 2 + 1 * 4,
+            ("02", 2): 100 * 2 / (2 / 0.40),       # wavelength in cm
+            ("03", 2): 90 * (127 + 273) / (27 + 273),
+            ("07", 2): (3 / 2) ** 2,
+            ("09", 2): 4e5 * math.sqrt(1 - 300 / 400) * 2e-6,
+            ("11", 2): (83 - 5) / (0.60 * 10),     # cross section in pb
+            ("12", 1): round(4 * math.pi / 3 * 1e12 * (1e-3)**3),
+            ("14", 1): 7 / (1 / 3 - 1 / 6),
+            ("17", 2): 0.12 * 0.05 / 0.2,
+        }
+        for (field, lesson), value in expected.items():
+            with self.subTest(field=field, lesson=lesson):
+                row = self.rows[field]
+                question, actual, _ = advanced_quiz(row[19 + lesson], field)
+                self.assertNotEqual(question, row[9 + 7 * (lesson - 1)])
+                self.assertAlmostEqual(float(actual), value)
+                page = ROOT / f"{field}-{row[1]}" / f"{lesson:02}.html"
+                self.assertAlmostEqual(PageInfo(page.read_text(encoding="utf-8")).answers[1], value)
+
+    def test_demos_match_the_lesson_and_native_control_units(self):
+        second = {"02": "wave", "03": "gas", "07": "quantum", "09": "phase", "11": "collision"}
+        self.assertEqual(len(self.rows), len(LAB_CONTROLS))
+        self.assertEqual({row[19] for row in self.rows.values()}, set(LAB_CONTROLS))
+        self.assertEqual(self.rows["14"][19], "seismic")
+        for field, row in self.rows.items():
+            mode = row[19]
+            if field in second:
+                self.assertEqual(mode, second[field])
+            for lesson in (1, 2):
+                with self.subTest(field=field, lesson=lesson):
+                    expected = (2 if field in second else 1) == lesson
+                    path = ROOT / f"{field}-{row[1]}" / f"{lesson:02}.html"
+                    info = PageInfo(path.read_text(encoding="utf-8"))
+                    self.assertEqual(info.demos, [mode] if expected else [])
+                    self.assertEqual(info.ranges, [LAB_CONTROLS[mode][2:]] if expected else [])
+
+    def test_bad_control_range_cannot_pass_offline_validation(self):
+        for attrs in ('min="0" max="1" step="0" value="0"',
+                      'min="2" max="6" step="1" value="1"'):
+            with self.subTest(attrs=attrs), self.assertRaisesRegex(ValueError, "invalid lab range"):
+                PageInfo(f'<input type="range" {attrs}>')
 
 
 class PhysicsAnswerTests(unittest.TestCase):

@@ -3,7 +3,7 @@ from html import escape as E
 import json
 import hashlib
 from tools.advanced_content import lessons
-from tools.expanded_fields import FIELDS, EXTRA, PROJECTS
+from tools.expanded_fields import FIELDS, EXTRA, PROJECTS, PROJECT_READING
 from tools.core_expansion import CORE
 from tools.course_data import parse_rows
 
@@ -89,14 +89,36 @@ def extend(root, base_rows, page, link, sources):
   elif n in project_ids:next_html=link('研究训练','research.html')
   else:next_html=link('返回分支','index.html')
   prev_html=link('返回分支' if i==1 else '上一课','index.html' if i==1 else f'{i-1:02d}.html')
-  body=f'''<nav>{link('总览','../index.html')} / {link(f['name'],'index.html')} / 第 {i} 课</nav><p class="eyebrow">{E(stage)} · 约 30–60 分钟</p><h1>{E(title)}</h1><p class="lead">目标：跟随推导建立模型，独立计算一个新情形，并指出近似何时失效。</p><aside>先修：{E(pre)}。先修不熟时先回到 {link('数学准备','../00-学习准备/index.html')}。同一分支的两节入门课不等于满足所有高阶先修。</aside><section><h2>问题与物理图像</h2><p>{E(concept)}</p><div class="formula">{E(formula)}</div><h2>从假设走到结果</h2><ol>{''.join('<li>'+E(s).rstrip('。')+'。</li>' for s in steps)}</ol><p>请在纸上补出中间代数步骤。不能复现时，先指出卡住的等式，再向我提问。</p>{detail_html}</section><section><h2>例题与核对</h2><p>{E(example)}</p><h3>适用边界</h3><p>{E(limit)}</p></section><section class="quiz" data-answer="{E(answer)}"><h2>独立计算</h2><label for="answer">{E(q)}（只填数值）</label><div class="answer-row"><input id="answer" type="number" step="any" inputmode="decimal"><button type="button" class="check">检查答案</button></div><p class="feedback" role="status"></p><details><summary>展开本题解答</summary><p>{E(solution)}</p></details><h3>迁移与反例</h3><p>{E(transfer)}</p><details><summary>对照迁移题解答</summary><p>{E(transfer_solution)}</p></details></section>{quiz2_html}<section><h2>进入下一阶段前</h2><ol>{review_html}</ol><p>参考入口：{link(ref_title,ref_url)}。这些入口用于继续系统学习，不表示本小课已覆盖整门大学课程；具体课程和文献见 {link('分级学习路线','../learning-path.html')}。</p><label><input type="checkbox" class="complete" data-key="{skey}"> 我能独立推导并解释近似条件</label><p class="storage-note"></p></section><nav class="bottom-nav">{prev_html}{next_html}</nav>'''
+  prereq_note=('同一分支的两节入门课不等于满足所有高阶先修。' if n<=18 else '进入高阶选题前，请逐项核对所列先修知识。')
+  body=f'''<nav>{link('总览','../index.html')} / {link(f['name'],'index.html')} / 第 {i} 课</nav><p class="eyebrow">{E(stage)} · 约 30–60 分钟</p><h1>{E(title)}</h1><p class="lead">目标：跟随推导建立模型，独立计算一个新情形，并指出近似何时失效。</p><aside>先修：{E(pre)}。先修不熟时先回到 {link('数学准备','../00-学习准备/index.html')}。{prereq_note}</aside><section><h2>问题与物理图像</h2><p>{E(concept)}</p><div class="formula">{E(formula)}</div><h2>从假设走到结果</h2><ol>{''.join('<li>'+E(s).rstrip('。')+'。</li>' for s in steps)}</ol><p>请在纸上补出中间代数步骤。不能复现时，先指出卡住的等式，再向我提问。</p>{detail_html}</section><section><h2>例题与核对</h2><p>{E(example)}</p><h3>适用边界</h3><p>{E(limit)}</p></section><section class="quiz" data-answer="{E(answer)}"><h2>独立计算</h2><label for="answer">{E(q)}（只填数值）</label><div class="answer-row"><input id="answer" type="number" step="any" inputmode="decimal"><button type="button" class="check">检查答案</button></div><p class="feedback" role="status"></p><details><summary>展开本题解答</summary><p>{E(solution)}</p></details><h3>迁移与反例</h3><p>{E(transfer)}</p><details><summary>对照迁移题解答</summary><p>{E(transfer_solution)}</p></details></section>{quiz2_html}<section><h2>进入下一阶段前</h2><ol>{review_html}</ol><p>参考入口：{link(ref_title,ref_url)}。这些入口用于继续系统学习，不表示本小课已覆盖整门大学课程；具体课程和文献见 {link('分级学习路线','../learning-path.html')}。</p><label><input type="checkbox" class="complete" data-key="{skey}"> 我能独立推导并解释近似条件</label><p class="storage-note"></p></section><nav class="bottom-nav">{prev_html}{next_html}</nav>'''
   folder=root/f['folder'];folder.mkdir(exist_ok=True);(folder/filename).write_text(page(title,body),encoding='utf-8')
   f['lessons'].append({'title':title,'file':filename,'stage':stage,'kind':'lesson','formula':formula,'q':q,'key':skey})
  # Research preparation pages have explicit deliverables and known-result checks.
  project_rows=parse(PROJECTS,7)
- for ident,title,method,checks,deliverables,failures,extension in project_rows:
+ for ident,title,method,checks,deliverables,control,extension in project_rows:
   n=int(ident);f=fields[n]
-  body=f'''<nav>{link('全部领域','../index.html')} / {link(f['name'],'index.html')}</nav><p class="eyebrow">研究训练 · 建议 1–3 周，按先修和任务调整</p><h1>{E(title)}</h1><p class="lead">这是复现型训练：先复现已知结果，再比较模型与证据。做完不自动等于提出了原创成果。</p><aside>开始条件：能完成本分支已编写课程，并补齐项目用到的数学、编程或统计。真实实验可用公开数据或合成数据替代，必须明确标注来源。</aside><section><h2>研究问题与实施步骤</h2><p>{E(method)}</p><ol><li>用一页写清研究问题、变量、假设和可被推翻的预测。</li><li>先做一个可解析或可手算的最小例子，再扩展参数范围。</li><li>固定单位、初始条件、边界条件、算法版本与随机种子。</li><li>改变分辨率、样本量或模型假设，检查结论是否稳健。</li></ol><h2>已知结果：必须先复现</h2><p>{E(checks)}</p><p>若不符合，应先排查实现、单位和假设，再讨论新的物理解释。吻合也不能替代独立验证。</p></section><section><h2>交付物</h2><p>{E(deliverables)}</p><p>另交一份 4–8 页报告：问题、方法、结果、误差与局限、可复现步骤、参考资料。图必须有坐标、单位、图注；定量结论必须附不确定度或数值收敛证据。</p><h3>容易出现的误判</h3><p>{E(failures)}</p><h3>扩展问题</h3><p>{E(extension)}</p></section><section><h2>论文阅读与评议</h2><ol><li>从 {link('分支论文分类入口','../taxonomy.html')} 找到相关主题，在该领域教材或综述中选择一篇适合的论文。</li><li>记录题目、作者、年份、稳定链接、研究问题、关键假设与核心图表。</li><li>重现一个结论，并写出至少一个未解决问题；区分原文结论和自己的推断。</li><li>把报告与计算发给我复核，或请该领域教师、研究者评议；没有评议前不把自评当作研究能力认证。</li></ol><p>当前页面没有替你虚构具体论文、数据或实验结果。前沿结论需在项目实施时重新检索和核实。</p><details><summary>自评量规（0–2 分/项）</summary><p>问题可检验；理论推导完整；结果可复现；误差分析可信；替代解释被检查；论证与引用清楚。每项 0=缺失，1=部分，2=充分。满分 12 也只代表本项目报告达标，不代表该领域已精通。</p></details><label><input type="checkbox" class="complete" data-key="{ident}-research"> 我已提交并复核本项目证据</label><p class="storage-note"></p></section><nav>{link('返回分支','index.html')}</nav>'''
+  question,mark,setup=method.partition('？')
+  if not (question and mark and setup):
+   raise ValueError(f'{ident}: expected a research question and setup')
+  prerequisite,reading,url=PROJECT_READING[ident]
+  lesson=next((item for item in f['lessons'] if item['title']==prerequisite),None)
+  if lesson is None:
+   raise ValueError(f'{ident}: unknown project prerequisite {prerequisite!r}')
+  body=f'''<nav>{link('全部领域','../index.html')} / {link(f['name'],'index.html')}</nav>
+<p class="eyebrow">研究训练 · 建议 1–3 周</p><h1>{E(title)}</h1>
+<p class="lead">{E(question)}？</p>
+<aside>先回顾 {link(prerequisite,lesson['file'])}。写下预测和可能推翻它的结果，再做下面的对照。示例数值用于复算，合成数据须明确标注。</aside>
+<section><h2>模型与步骤</h2><p>{E(setup)}</p>
+<details class="project-check"><summary>独立算完再展开推导与参考数值</summary><p>{E(checks)}</p></details>
+<h3>对照与适用边界</h3><p>{E(control)}</p></section>
+<section><h2>交付物</h2><p>{E(deliverables)}</p>
+<h3>扩展问题</h3><p>{E(extension)}</p></section>
+<section><h2>复现报告与评议</h2>
+<p>参考材料为 {link(reading,url)}（需联网）。从参考文献或{link('本领域分类','../taxonomy.html#field-'+str(n))}选择一篇相关论文，记录作者、题名、年份和稳定链接。复核一条结论，区分原文证据与自己的推断，提出一个未解问题。</p>
+<details><summary>报告要求与自评量规</summary>
+<p>用 4–8 页说明问题、假设、方法、结果和局限。附可重跑的计算步骤、单位、图注和参数，涉及抽样时注明种子。定量结论需给出不确定度或收敛证据。</p>
+<p>分别评价问题可检验性、推导、复现、误差分析、替代解释和引用。每项按缺失、部分、充分计 0、1、2 分。请同伴或教师复核关键结果，并记下分歧与修改。自评分只用于改进本报告。</p></details>
+<label><input type="checkbox" class="complete" data-key="{ident}-research"> 我已提交并复核本项目证据</label><p class="storage-note"></p></section><nav>{link('返回分支','index.html')}</nav>'''
   (root/f['folder']/'research.html').write_text(page(title,body),encoding='utf-8')
   f['project']={'title':title,'file':'research.html','stage':'研究训练','kind':'project'}
  more={int(a[0]):a[1].split('；') for a in parse(MORE_TOPICS,2)}
@@ -181,9 +203,10 @@ def extend(root, base_rows, page, link, sources):
 
 ## 维护与验证
 
-- 内容：`tools/build_course.py` 的 DATA 保留原课，`advanced_content.py`、`core_expansion.py`、`expanded_fields.py` 保存扩展内容，`extend_course.py` 生成页面。请修改内容源后重建；生成前会校验列数、数值答案、题目装配与重复标识。
+- 内容：`tools/build_course.py` 的 DATA 保存入门正文，[intro_content.py](tools/intro_content.py) 给出 38 节入门自测的本题推导、迁移问题与解答，`advanced_content.py`、`core_expansion.py`、`expanded_fields.py` 保存扩展内容，`extend_course.py` 生成页面。请修改内容源后重建；生成前会校验列数、数值答案、题目装配与重复标识。
 - 重建：`python tools/build_course.py`（也可 `python -m tools.build_course`）。导入构建模块不会写文件。标题用于生成稳定进度键，修改标题时应考虑旧进度迁移。
 - 英文版：[`en/`](en/index.html) 是单独维护的静态译本，重建不会覆盖。修改中文后同步对应英文正文、清单和 `en/course-manifest.json`；保留相同的 data-answer、data-key、data-demo，验证器会检查两版的一致性。
+- 交互图示使用同一份离线脚本 [assets/labs.js](assets/labs.js)。`tools/build_course.py` 的 `LAB_CONTROLS` 指定演示所在课次、物理量和滑块范围。更新范围时同步英文页面。浏览器检查覆盖每一档取值和各模型的物理样例。[图示与进阶题参考资料](RESOURCES.md)
 - 快速检查（只需 Python 3.10+）：`python tools/check_course.py --structure-only`；数值与校验器回归：`python -m unittest discover -s tests -v`。
 - 浏览器依赖：`pip install -r requirements.txt`，然后 `python -m playwright install chromium`（Linux 可加 `--with-deps`）。
 - 完整验证：`python tools/check_course.py`。默认只读，检查两版离线运行、判分边界、桌面/手机、深色对比度、存储降级及本地 HTTP 下的跨标签进度同步。功能检查不等于物理专家审校。
@@ -199,6 +222,72 @@ def extend(root, base_rows, page, link, sources):
   out.write('\n## 详细子方向清单\n\n以下是本地学习导航；列出名称不等于已完成该专题教程。跨领域主题允许重复，不能用条目总数衡量学科覆盖率。\n')
   for f in fields.values():out.write('\n### '+f['id']+' '+f['name']+'\n\n'+'；'.join(f['all_topics'])+'。\n')
  resources='# 教材与方法来源\n\n查阅日期：2026-11-01。正文和习题为原创编写；以下为核对、延伸阅读入口，不整段复制教材。\n\n'+ '\n'.join(f'- [{title}]({url})' for title,url in sources.values())+'\n\n教学方法：[teach SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md)。使用短课、目标、反馈、检索与间隔复习；不要求安装该 skill。技能目录检索入口：[skills.sh](https://skills.sh/)。\n\nOpenStax 适合作为主教材；费曼讲义用于第二遍理解，难度更高；CERN 与 NASA 用于研究对象与领域概览。涉及高级方向时，先修与后续路线比急于背公式更重要。\n\n## 扩展版补充参考\n\n- [APS PhySH](https://physh.org/)：分类维度核对。\n- [arXiv 学科目录](https://arxiv.org/category_taxonomy)：论文方向导航。\n- [David Tong 讲义目录](https://davidtong.org/teaching/)：分级理论课程入口。\n- [MIT OCW 8.01SC](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/)：系统力学课程。\n\n新增内容为原创推导与训练设计；入口链接不代表每一页已获得领域专家逐条审校。前沿项目实施时需重新核对具体文献。\n'
+ resources+='''
+## 交互图示与进阶题参考资料（2026-12-31）
+
+- 03-02 [理想气体的适用条件 · OpenStax](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas)
+- 03-02 [压强与方均根速率 · OpenStax](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed)
+- 07-02 [无限深势阱的能级与概率密度 · OpenStax](https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box)
+- 09-02 [平均场近似与临界指数 · University of Rochester](https://www.pas.rochester.edu/~stte/phy418S24/units/unit_4-4.pdf)
+- 11-02 [本底扣除与漏检校正 · ATLAS](https://atlas.cern/updates/feature/top-quark/)
+- 12-01 [德拜球体积与电子数 · PlasmaPy](https://docs.plasmapy.org/en/stable/api/plasmapy.formulary.dimensionless.Debye_number.html)
+- 14-01 [P 波、S 波到时差与多台站定位 · USGS](https://www.usgs.gov/programs/earthquake-hazards/seismographs-keeping-track-earthquakes)
+
+## 逐课复核补充资料（2026-12-31）
+
+- 01-14 [谐振子的第一类生成函数 · URI](https://phys.uri.edu/gerhard/PHY510/wgex214.pdf)
+- 02-07 [低马赫数自由射流的声功率标度 · NASA](https://www.nas.nasa.gov/assets/nas/pdf/ams/2014/AMS_20140701_Schram.pdf)
+- 02-07 [组织中的超声波长与衰减 · NIH](https://pmc.ncbi.nlm.nih.gov/articles/PMC3177611/)
+- 03-09 [光子态密度及黑体辐射谱 · MIT OCW](https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/2e4ecaa5cf55f03bcefbc8ccce79aed6_MIT2_57S12_lec_notes_2004.pdf)
+- 03-11 [二维方格伊辛模型临界温度 · UCSD](https://courses.physics.ucsd.edu/2024/Fall/physics140a/LECTURES/UCH06.pdf)
+- 03-14 [维里定理与容器壁的力 · Princeton](https://kirkmcd.princeton.edu/examples/Ph205/ph205l11.pdf)
+- 03-16 [负温度核自旋实验 · APS](https://journals.aps.org/pr/abstract/10.1103/PhysRev.81.279)
+- 04-15 [导体与镜像法 · University of Virginia](https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_08_Images.html)
+- 05-11 [双胶合透镜与色差 · University of Arizona](https://wp.optics.arizona.edu/jsasian/wp-content/uploads/sites/33/2016/03/L9_OPTI517_Chromatic_Aberrations.pdf)
+- 06-07 [GW150914 的并合参数 · LIGO](https://dcc.ligo.org/public/0139/G1602326/003/Discovery%20for%20Poincare%202016-11-25.pdf)
+- 07-09 [硬球散射 · UCSD](https://quantummechanics.ucsd.edu/ph130a/130_notes/node443.html)
+- 07-14 / 08-06 [氢的线性斯塔克效应 · Oregon State](https://sites.science.oregonstate.edu/~tatej/COURSES/ph451/lectures/L13.pdf)
+- 08-08 [西西弗斯冷却与光抽运 · Cohen-Tannoudji](https://www.nobelprize.org/uploads/2018/06/cohen-tannoudji-lecture.pdf)
+- 08-12 [秒的定义与铯跃迁 · BIPM](https://www.bipm.org/en/si-base-units/second)
+- 09-04 [伦敦穿透深度 · University of Illinois](https://courses.physics.illinois.edu/phys525/sp2025/units/Superconductivity3.pdf)
+- 10-04 [每核子结合能最高的核素 · West Texas A&M](https://www.wtamu.edu/~cbaird/sq/2024/07/23/what-is-the-most-stable-nucleus/)
+- 10-09 [质子链与正电子湮灭 · Michigan State](https://openbooks.lib.msu.edu/collegephysics2/chapter/fusion-2/)
+- 10-10 [中子平均寿命与质量 · PDG](https://pdg.lbl.gov/2024/AtomicNuclearProperties/neutron.html)
+- 11-05 [中微子混合和质量平方差 · PDG](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf)
+- 11-08 [格点链变量和 Wilson 圈 · David Tong](https://davidtong.org/pdfs/teaching/gauge-theory/gauge4.pdf)
+- 12-07 [聚变功率增益的设计目标 · ITER](https://www.iter.org/facts-figures)
+- 12-13 [Sweet–Parker 重联 · UT Austin](https://farside.ph.utexas.edu/teaching/plasma/lectures/node131.html)
+- 13-09 [仙王座 δ 的变光周期 · AAVSO](https://archive.aavso.org/vsots_delcep/)
+- 13-12 [GW170817 的测量与速度限制 · LIGO](https://ligo.org/wp-content/uploads/2023/09/GW170817_Factsheet5.pdf)
+- 13-12 [TXS 0506+056 的关联证据 · IceCube](https://icecube.wisc.edu/data-releases/2018/07/icecube-data-from-2008-to-2017-related-to-analysis-of-txs-0506056/)
+- 14-08 [地震预警、概率与预报 · USGS](https://www.usgs.gov/faqs/what-difference-between-earthquake-early-warning-earthquake-forecasts-earthquake-probabilities)
+- 14-11 [气候敏感度与辐射强迫 · IPCC AR6](https://www.ipcc.ch/site/assets/uploads/2021/09/Doc_4_Rev_2_AR6_WGI_Approved_Summary_for_Policymarkers.pdf)
+- 14-12 [地球年龄 · USGS](https://pubs.usgs.gov/gip/geotime/age.html)
+- 15-06 [富兰克林与照片 51 · King’s College London](https://www.kcl.ac.uk/people/rosalind-franklin)
+- 15-07 [患者医疗照射的正当性和最优化 · IAEA](https://www-ns.iaea.org/tech-areas/communication-networks/orpnet/documents/3.2.BSS-justification-WEB.pdf)
+- 15-08 [霍奇金–赫胥黎模型的门控变量 · EPFL](https://neuronaldynamics.epfl.ch/online/Ch2.S2.html)
+- 15-11 [CT 投影与重建 · NCBI](https://www.ncbi.nlm.nih.gov/books/NBK546157/)
+- 15-13 [双链 DNA 的持续长度 · NIH](https://pmc.ncbi.nlm.nih.gov/articles/PMC7264841/)
+- 15-14 [MRI 场与植入物的安全条件 · FDA](https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks)
+- 16-06 [斯特姆–刘维尔问题的带权正交性 · Illinois Tech](https://math.iit.edu/~fass/Notes461_Ch5.pdf)
+- 17-07 [实舒尔形的对角块 · LAPACK](https://netlib.org/lapack/lawnspdf/lawn54.pdf)
+- 18-05 [测量不确定度与覆盖区间 · NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-244.pdf)
+- 18-06 [千克的定义 · BIPM](https://www.bipm.org/en/si-base-units/kilogram)
+- 19-04 [层流边界层 · Purdue](https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/BoundaryLayer_LaminarBL_Reading.pdf)
+- 19-10 [液柱失稳与液滴 · MIT OCW](https://ocw.mit.edu/courses/18-357-interfacial-phenomena-fall-2010/d77da8d5f1bb8b69a62682bc0dbc5845_MIT18_357F10_Lecture11.pdf)
+- 20-09 [KAM 理论与共振 · Scholarpedia](https://www.scholarpedia.org/article/KAM-theory)
+- 20-12 [反应扩散与图灵失稳 · UC Davis](https://www.math.ucdavis.edu/~hunter/book/ch13.pdf)
+- 21-05 [重复码与纠错能力 · IBM Quantum](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes)
+- 21-12 [经典阴影与测量样本数 · Huang, Kueng and Preskill](https://arxiv.org/abs/2002.08953)
+- 22-03 [过渡态理论 · IUPAC](https://goldbook.iupac.org/terms/view/T06470)
+- 22-09 [氦二聚体与弱相互作用 · NIH](https://pmc.ncbi.nlm.nih.gov/articles/PMC5187706/)
+- 23-03 [同步辐射能量损失 · CERN](https://cds.cern.ch/record/2941342/files/2107.09131.pdf)
+- 23-08 [同步振荡频率 · CERN](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/SixTrackDoc)
+- 24-03 [单结光伏效率 · Solar Energy](https://www.sciencedirect.com/science/article/pii/S0038092X16001110)
+- 24-06 [聚变能量平衡 · ITER](https://www.iter.org/sites/default/files/education/1_1_Lecture_Heidbrink_1.pdf)
+- 25-07 [弗兰克–赫兹实验 · Rutgers](https://www.physics.rutgers.edu/~eandrei/389/Franck-Hertz.pdf)
+- 25-08 [波普尔及可证伪性 · Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/popper/)
+'''
  (root/'RESOURCES.md').write_text(resources,encoding='utf-8')
  (root/'MISSION.md').write_text('# 学习目标\n\n用户希望建立覆盖物理学各方向的中文 HTML 教材，并从入门逐步达到独立研究水平。目录、课程正文与研究训练的完成度必须区分。\n\n当前执行：扩充分支与分级选题课，补研究复现训练；不把“大师”当作仅靠阅读可授予的阶段。\n',encoding='utf-8')
  (root/'NOTES.md').write_text('# 教学偏好与状态\n\n中文、离线 HTML、概念可视化。暂按高中数学起步，高阶先修明确列出。用户尚未作答，不推断掌握程度。用户要求继续扩展至研究级，不再局限于两节入门课。分类树比正文覆盖范围更广，未写出的专题明确标出。\n',encoding='utf-8')

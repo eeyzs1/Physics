@@ -75,9 +75,10 @@
 
 ## 维护与验证
 
-- 内容：`tools/build_course.py` 的 DATA 保留原课，`advanced_content.py`、`core_expansion.py`、`expanded_fields.py` 保存扩展内容，`extend_course.py` 生成页面。请修改内容源后重建；生成前会校验列数、数值答案、题目装配与重复标识。
+- 内容：`tools/build_course.py` 的 DATA 保存入门正文，[intro_content.py](tools/intro_content.py) 给出 38 节入门自测的本题推导、迁移问题与解答，`advanced_content.py`、`core_expansion.py`、`expanded_fields.py` 保存扩展内容，`extend_course.py` 生成页面。请修改内容源后重建；生成前会校验列数、数值答案、题目装配与重复标识。
 - 重建：`python tools/build_course.py`（也可 `python -m tools.build_course`）。导入构建模块不会写文件。标题用于生成稳定进度键，修改标题时应考虑旧进度迁移。
 - 英文版：[`en/`](en/index.html) 是单独维护的静态译本，重建不会覆盖。修改中文后同步对应英文正文、清单和 `en/course-manifest.json`；保留相同的 data-answer、data-key、data-demo，验证器会检查两版的一致性。
+- 交互图示使用同一份离线脚本 [assets/labs.js](assets/labs.js)。`tools/build_course.py` 的 `LAB_CONTROLS` 指定演示所在课次、物理量和滑块范围。更新范围时同步英文页面。浏览器检查覆盖每一档取值和各模型的物理样例。[图示与进阶题参考资料](RESOURCES.md)
 - 快速检查（只需 Python 3.10+）：`python tools/check_course.py --structure-only`；数值与校验器回归：`python -m unittest discover -s tests -v`。
 - 浏览器依赖：`pip install -r requirements.txt`，然后 `python -m playwright install chromium`（Linux 可加 `--with-deps`）。
 - 完整验证：`python tools/check_course.py`。默认只读，检查两版离线运行、判分边界、桌面/手机、深色对比度、存储降级及本地 HTTP 下的跨标签进度同步。功能检查不等于物理专家审校。

@@ -224,7 +224,7 @@
           "file": "10.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "L_z=I_zzω_z (principal axis); Euler's equations I₁ω̇₁=(I₂−I₃)ω₂ω₃ (cyclic)",
+          "formula": "L_z=I_zzω_z (principal axis). For zero external torque, I₁ω̇₁=(I₂−I₃)ω₂ω₃ and cyclic permutations.",
           "q": "What fraction of mR² is the moment of inertia of a uniform solid sphere about a diameter (enter as a decimal)?",
           "key": "01-185ce15f"
         },
@@ -260,7 +260,7 @@
           "file": "14.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "{Q,P}=1 preserved; dF/dt gives the transformation",
+          "formula": "In one dimension {Q,P}=1. For a type-1 generating function F₁(q,Q,t), p=∂F₁/∂q, P=−∂F₁/∂Q and K=H+∂F₁/∂t.",
           "q": "What structure does a canonical transformation preserve (Poisson brackets=1, volume preservation=2, both=3)?",
           "key": "01-152126c4"
         }
@@ -337,7 +337,7 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "β=10 log₁₀(I/I₀)，I₀=10⁻¹² W/m²；f′=f(v∓v₀)/(v∓v_s)",
+          "formula": "β=10 log₁₀(I/I₀), I₀=10⁻¹² W/m². Sound waves obey f′=f(v+v_o)/(v−v_s)",
           "q": "The sound intensity increases from 10⁻⁶ to 10⁻⁴ W/m² — by how many decibels does the level increase?",
           "key": "02-674d4e8e"
         },
@@ -364,7 +364,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Radiation efficiency: monopole>dipole>quadrupole",
+          "formula": "Wavelength λ=c/f. At fixed sound speed, doubling frequency halves wavelength.",
           "q": "The upper limit of human hearing is about 20 kHz — above how many kHz is ultrasound defined?",
           "key": "02-4e6d6cc9"
         },
@@ -504,7 +504,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "λ=1/(√2 nσ); isotropic three-dimensional gas: D≈v̄λ/3 (simple kinetic-theory estimate)",
-          "q": "If the number density doubles (everything else unchanged), what fraction of the original mean free path remains?",
+          "q": "If the number density doubles at fixed cross section, what is the new mean free path divided by the old one (enter a decimal)?",
           "key": "03-0429eab3"
         },
         {
@@ -539,7 +539,7 @@
           "file": "14.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "each quadratic term ½k_BT; 2⟨T⟩=⟨ΣF·r⟩",
+          "formula": "Each independent quadratic term contributes ½k_BT. The virial theorem is 2⟨T⟩=−⟨Σrᵢ·Fᵢ⟩, with T denoting kinetic energy.",
           "q": "What is the total mean energy of a one-dimensional classical harmonic oscillator, in k_BT?",
           "key": "03-bc72781d"
         },
@@ -645,7 +645,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "V=−∫E·dl; C=Q/V; parallel plates C=ε₀A/d",
-          "q": "With the plate separation halved, what is the capacitance in μF?",
+          "q": "With the other parameters fixed, what is the capacitance in μF after halving the gap?",
           "key": "04-f35d7332"
         },
         {
@@ -672,7 +672,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "∇·E=ρ/ε₀; ∇·B=0; ∇×E=−∂B/∂t; ∇×B=μ₀J+μ₀ε₀∂E/∂t",
-          "q": "From c=1/√(μ₀ε₀), what is the vacuum speed of light (in units of 10⁸ m/s)?",
+          "q": "From c=1/√(μ₀ε₀), compute the vacuum speed of light (in units of 10⁸ m/s).",
           "key": "04-fcd350cf"
         },
         {
@@ -855,7 +855,7 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Stability condition 0≤g₁g₂≤1, g_i=1−L/R_i; w(z)=w₀√(1+(z/z_R)²), z_R=πw₀²/λ",
+          "formula": "Interior of the stability region 0<g₁g₂<1, with equality cases treated separately, g_i=1−L/R_i; w(z)=w₀√(1+(z/z_R)²), z_R=πw₀²/λ",
           "q": "For a confocal cavity with L=0.5 m and λ=500 nm, w₀=√(λL/2π) is about how many mm (one decimal place)?",
           "key": "05-f30d80da"
         },
@@ -976,7 +976,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Kerr a=J/(Mc)；r₊=M+√(M²−a²) (geometric units)",
+          "formula": "With Kerr parameter a=J/(Mc) and r_g=GM/c², the outer horizon is r₊=r_g+√(r_g²−a²) for |a|≤r_g.",
           "q": "GW150914’s peak gravitational-wave luminosity is about 10 to what power in watts?",
           "key": "06-93829b3b"
         },
@@ -1133,7 +1133,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "E[ψ_trial]≥E₀; minimizing approaches the ground state",
-          "q": "Is the ground-state energy given by the variational method higher or lower than the true value (higher=1, lower=2)?",
+          "q": "For a normalized trial state, is the variational energy at least the true ground-state energy (1), or necessarily below it (2)?",
           "key": "07-e5f53714"
         },
         {
@@ -1213,8 +1213,8 @@
           "file": "19.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "d⟨A⟩/dt=(i/ℏ)⟨[H,A]⟩; free Gaussian σₓ(t)=σₓ₀√(1+(ℏt/2mσₓ₀²)²)",
-          "q": "How does the width of a free Gaussian wave packet change with time (spreads=1, constant=2, contracts=3)?",
+          "formula": "d⟨A⟩/dt=(i/ℏ)⟨[H,A]⟩+⟨∂A/∂t⟩. For a free minimum-uncertainty Gaussian with zero initial position-momentum covariance, σₓ(t)=σₓ₀√(1+(ℏt/(2mσₓ₀²))²).",
+          "q": "For the initially uncorrelated free Gaussian above, what happens to its width for t>0 (spreads=1, constant=2, contracts=3)?",
           "key": "07-51338966"
         }
       ],
@@ -1308,7 +1308,7 @@
           "file": "06.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Hydrogen n=2, linear ΔE=3ea₀E; second order ΔE=−½αE²",
+          "formula": "Ignoring spin and fine structure, hydrogen n=2 shifts are 0, 0, ±3ea₀E at first order. The leading ground-state shift is −½αE².",
           "q": "In the linear Stark effect, if the electric field doubles, by what factor does the splitting change?",
           "key": "08-25d78c68"
         },
@@ -1317,7 +1317,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Ē_J=ℏ²J(J+1)/(2I); R branch ν=ν₀+2B(J+1)",
+          "formula": "In wavenumber units B=h/(8π²cI). R(J)=ν̃₀+2B(J+1), P(J)=ν̃₀−2BJ.",
           "q": "What is the spacing of adjacent lines in the R branch (in units of B)?",
           "key": "08-8fa2a893"
         },
@@ -1363,7 +1363,7 @@
           "stage": "Advanced topic",
           "kind": "lesson",
           "formula": "Second definition ν(Cs)=9192631770 Hz",
-          "q": "What are the middle three digits of the cesium hyperfine frequency 9.192 631 770 GHz?",
+          "q": "For the cesium-133 transition at 9 192 631 770 Hz, how long is one cycle in ps to one decimal place?",
           "key": "08-98e4142a"
         }
       ],
@@ -1468,7 +1468,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "Curie–Weiss χ=C/(T−T_C); self-consistent m=tanh(m·T_C/T)",
-          "q": "Rounded to the nearest thousand, about what is iron’s Curie temperature in K?",
+          "q": "Take iron’s Curie temperature as 1043 K. In this mean-field model, what is the ratio of the susceptibility at 1243 K to that at 1143 K?",
           "key": "09-dee99f9d"
         },
         {
@@ -1503,7 +1503,7 @@
           "file": "11.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "m*=ℏ²/(d²E/dk²); band top m*<0 ⇔ hole",
+          "formula": "For electrons m*=ℏ²/(d²E/dk²). A missing electron in a nearly full band can be described as a positively charged hole.",
           "q": "About what is the effective mass of a conduction electron in GaAs, in m_e (two decimal places)?",
           "key": "09-2d745747"
         },
@@ -1621,7 +1621,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "B=a_V A−a_S A^(2/3)−a_C Z(Z−1)/A^(1/3)−a_A(A−2Z)²/A±δ",
-          "q": "Near which element does the peak of the binding energy per nucleon curve occur (atomic number)?",
+          "q": "Iron-56 in the binding-energy peak region has 30 neutrons. What is its atomic number?",
           "key": "10-21d6eec8"
         },
         {
@@ -1656,7 +1656,7 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Logarithmic energy loss per collision ξ≈2/(A+2/3); thermal-region σ_f(²³⁵U)≈585 b",
+          "formula": "Mean logarithmic loss per collision ξ=⟨ln(E_before/E_after)⟩. Estimated collision count N≈ln(E_initial/E_final)/ξ.",
           "q": "About how many collisions are needed to moderate from 2 MeV to thermal energy in water (round to the nearest ten)?",
           "key": "10-de3d2cf4"
         },
@@ -1665,7 +1665,7 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "pp-chain net reaction 4p→⁴He+2e⁺+2ν (26.7 MeV)",
+          "formula": "Including positron annihilation, 4p+2e⁻→⁴He nucleus+2νₑ releases about 26.7 MeV, including energy carried by neutrinos.",
           "q": "How many protons does the net pp-chain reaction turn into one helium nucleus?",
           "key": "10-515b87d8"
         },
@@ -1674,7 +1674,7 @@
           "file": "10.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "β⁻: n→p+e⁻+ν̄_e; Q=(M_parent−M_daughter−m_e)c²",
+          "formula": "β⁻ decay n→p+e⁻+ν̄_e. With bare nuclear masses Q≈(M_parent−M_daughter−m_e)c².",
           "q": "In three-body β decay, the upper limit of the electron kinetic energy is about how many times Q?",
           "key": "10-96998943"
         },
@@ -1760,7 +1760,7 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "dg/d ln μ=β(g)；α_s(μ)∝1/ln μ",
+          "formula": "μ dg/dμ=β(g). At high energies and one loop α_s(μ)∝1/ln(μ/Λ_QCD).",
           "q": "Does the QCD coupling get stronger or weaker at high energy (stronger=1, weaker=2)?",
           "key": "11-e080b78b"
         },
@@ -1769,7 +1769,7 @@
           "file": "05.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "P(ν_e→ν_μ)=sin²2θ·sin²(Δm²L/4E)",
+          "formula": "In the two-flavor vacuum approximation with ℏ=c=1, P(ν_e→ν_μ)=sin²(2θ) sin²(Δm²L/(4E)).",
           "q": "The Δm² of atmospheric neutrino oscillation is about 2.5×10⁻³ eV² — to what negative power of 10 does that correspond?",
           "key": "11-223480d7"
         },
@@ -1779,7 +1779,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "vertex ∝ coupling (e.g. e⁻γ vertex ∝√(4πα)); cross section ∝|M|²×phase space",
-          "q": "In the high-energy limit σ∝1/s: if √s is doubled, the cross section becomes what fraction?",
+          "q": "In the high-energy limit σ∝1/s, what is the new cross section divided by the old one when √s doubles (enter a decimal)?",
           "key": "11-42f0525a"
         },
         {
@@ -1796,7 +1796,7 @@
           "file": "08.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "lattice spacing a→0 limit keeps g²(a)N fixed; Wilson loop criterion",
+          "formula": "Take a→0 at fixed physical volume and renormalized masses. In asymptotically free QCD the bare coupling g₀(a) tends to zero.",
           "q": "With a lattice spacing of 0.1 fm, roughly what momentum cutoff π/a does that correspond to in GeV? (ℏc=0.197 GeV·fm)",
           "key": "11-1e6cc230"
         },
@@ -1903,7 +1903,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "p_B=B²/(2μ₀); β=2μ₀p/B²",
-          "q": "If B doubles (p unchanged), what fraction of its original value does β become?",
+          "q": "If B doubles at fixed p, what is the new β divided by the old one (enter a decimal)?",
           "key": "12-c807a463"
         },
         {
@@ -1911,8 +1911,8 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Fusion triple product nTτ_E≳3×10²¹ keV·s/m³ (D-T)",
-          "q": "Roughly what temperature does T=10 keV correspond to (in units of 10⁸ K)?",
+          "formula": "The fusion triple product is nTτ_E with T expressed as thermal energy in keV. The required value depends on fuel, temperature and loss model.",
+          "q": "What temperature in units of 10⁸ K corresponds to 10 keV (two decimal places)?",
           "key": "12-ab6aea72"
         },
         {
@@ -1929,7 +1929,7 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Magnetic moment μ=m v⊥²/(2B) conserved; sin²α₁=B₁/B₂",
+          "formula": "Adiabatic invariant μ=m v⊥²/(2B)≈constant. The loss-cone boundary satisfies sin²α_c=B_mid/B_end.",
           "q": "With mirror ratio B_end/B_mid=2, what is the critical equatorial pitch angle in degrees?",
           "key": "12-908ba9c8"
         },
@@ -1956,7 +1956,7 @@
           "file": "12.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "Resonance ω=ω_ce (ECRH); f_ce≈28 GHz/T",
+          "formula": "The electron cyclotron frequency f_ce=eB/(2πm_e)≈(28 GHz/T)B. At the nonrelativistic fundamental without Doppler shift, ω=2πf_ce.",
           "q": "For B=2 T, roughly how many GHz is the electron cyclotron frequency (28 GHz/T)?",
           "key": "12-2d5c490c"
         },
@@ -2013,7 +2013,7 @@
           "stage": "Introductory",
           "kind": "lesson",
           "formula": "F = L/(4πd²)",
-          "q": "If the distance to a source of fixed luminosity triples, the flux becomes what fraction of the original?",
+          "q": "The distance to a source of fixed luminosity triples. If the new flux is 1/n of the old flux, what is n?",
           "key": "13-0"
         },
         {
@@ -2067,7 +2067,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "Flatness ΣΩ=1; observed Ω_m≈0.3 → Ω_Λ≈0.7",
-          "q": "The CMB shows the Universe is flat with Ω_m≈0.3; about what fraction is dark energy?",
+          "q": "In flat ΛCDM with negligible present radiation and Ω_m≈0.3, what is Ω_Λ?",
           "key": "13-e224bd17"
         },
         {
@@ -2084,8 +2084,8 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Pulsation approximation P≈2π√(R³/GM) (acoustic scale); period–luminosity relation M≈−2.8logP−1.4",
-          "q": "If a Cepheid's period doubles, its luminosity increases by about what factor (two decimal places)?",
+          "formula": "Pulsation time scale P∝√(R³/GM). Example calibration M_V≈−2.8 log₁₀(P/day)−1.4.",
+          "q": "Using the given slope, by what factor does V-band luminosity change if a Cepheid’s period doubles (two decimal places)?",
           "key": "13-226ddc33"
         },
         {
@@ -2103,7 +2103,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "Transit depth ΔF=(R_p/R_★)²; radial-velocity amplitude K∝M_p sin i",
-          "q": "Earth's transit depth across the Sun is about how many ppm (take 84)?",
+          "q": "The Sun’s radius is 109 Earth radii. Estimate the fractional dimming of an Earth transit in ppm to the nearest integer.",
           "key": "13-837ca982"
         },
         {
@@ -2111,8 +2111,8 @@
           "file": "12.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "GW170817: the 1.7 s GRB delay constrains |c_g/c−1|<10⁻¹⁵",
-          "q": "In GW170817 the gravitational waves arrived how many seconds before the gamma-ray burst (take 1.7)?",
+          "formula": "Arrival lag = emission lag in the observer frame + travel-time difference. For GW170817, assumptions about emission lag constrain fractional speed differences to a few parts in 10¹⁵.",
+          "q": "Take the GW170817 merger arrival as time zero and gamma-ray onset as +1.74 s. What is the arrival lag in seconds to one decimal place?",
           "key": "13-e9212aa7"
         },
         {
@@ -2130,7 +2130,7 @@
           "stage": "Advanced topic",
           "kind": "lesson",
           "formula": "H²=(8πG/3)ρ−kc²/a²+Λc²/3",
-          "q": "If a triples, the matter density becomes what fraction of the original?",
+          "q": "The scale factor triples and matter density becomes 1/n of its original value. What is n?",
           "key": "13-b9a43c3c"
         },
         {
@@ -2138,7 +2138,7 @@
           "file": "15.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "a(t)∝e^(Ht); N≥60 e-folds; |Ω−1|∝e^(−2N)",
+          "formula": "For nearly constant H, a(t)∝e^(Ht), N=ln(a_final/a_initial), |Ω−1|∝e^(−2N).",
           "q": "Inflation with N=60 dilutes the curvature deviation to 10 to what negative power?",
           "key": "13-e957154c"
         },
@@ -2227,7 +2227,7 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "ray parameter p=r sinθ/v is conserved along the ray",
+          "formula": "In a spherically symmetric medium p=r sinθ/v is constant along a ray. Measure θ from the radial direction.",
           "q": "What is the speed of S waves in the liquid outer core, in km/s?",
           "key": "14-ce2704f0"
         },
@@ -2264,7 +2264,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "log₁₀E=1.5M+4.8 (joules); log₁₀N=a−bM (b≈1)",
-          "q": "By about what factor does the energy differ for a magnitude difference of 1 (take 32)?",
+          "q": "Using the empirical relation, what is the radiated energy ratio for magnitudes one unit apart, rounded to the nearest integer?",
           "key": "14-f87c3ae0"
         },
         {
@@ -2308,7 +2308,7 @@
           "file": "13.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "f=2Ωsinφ；Ro=U/(fL)",
+          "formula": "f=2Ωsinφ, Ro=U/(|f|L) for acceleration magnitudes",
           "q": "With U=2, f=10⁻⁴, and L=10⁵, what is Ro?",
           "key": "14-83022db0"
         }
@@ -2368,7 +2368,7 @@
           "stage": "Introductory",
           "kind": "lesson",
           "formula": "I = I₀e^(−μx)",
-          "q": "With initial intensity 100, what is the intensity after passing through two layers each transmitting half?",
+          "q": "With initial intensity 100, what is the intensity after two layers each transmitting half?",
           "key": "15-1"
         },
         {
@@ -2412,8 +2412,8 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "1 Gy=1 J/kg; H=Σw_R·D; 1 Sv=1 J/kg (weighted)",
-          "q": "A single chest X-ray is about 0.02 mSv; about how many of them equal one year of natural background (take 2 mSv)?",
+          "formula": "1 Gy=1 J/kg, H_T=Σ_R w_R D_(T,R), E=Σ_T w_T H_T. Equivalent and effective doses use Sv.",
+          "q": "In an illustrative example, 0.02 kg of material uniformly absorbs 0.002 J. Find the mean absorbed dose in mGy.",
           "key": "15-05574fb6"
         },
         {
@@ -2449,7 +2449,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "Radon: Fourier slice theorem for projections; HU=1000×(μ−μ_water)/μ_water",
-          "q": "What is the CT number of bone in HU approximately (take 1000)?",
+          "q": "A material has twice the attenuation coefficient of water under the same conditions. Calculate its CT number in HU using this model.",
           "key": "15-b38e467c"
         },
         {
@@ -2466,8 +2466,8 @@
           "file": "13.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "π≈cRT (van 't Hoff); ∇²φ=−ρ/ε (PB equation)",
-          "q": "What is the osmotic pressure of an ideal 0.1 mol/L solute at 300 K, in kPa (take 250)?",
+          "formula": "For a dilute solution π≈c_particles RT. Poisson’s equation ∇²φ=−ρ(φ)/ε gives the Poisson–Boltzmann model when ion concentrations follow Boltzmann weights.",
+          "q": "For an ideal nonelectrolyte at 0.1 mol/L and 300 K, what is the osmotic pressure in kPa to the nearest ten?",
           "key": "15-b9d08ea3"
         },
         {
@@ -2544,7 +2544,7 @@
           "file": "02.html",
           "stage": "Introductory",
           "kind": "lesson",
-          "formula": "f(t) = Σ[aₙcos(nωt)+bₙsin(nωt)]",
+          "formula": "For a periodic signal f(t)=a₀/2+Σ_(n≥1)[aₙcos(nωt)+bₙsin(nωt)]",
           "q": "To sample a band-limited signal whose highest frequency is 10 Hz without aliasing, what must the sampling rate be strictly greater than, in Hz?",
           "key": "16-1"
         },
@@ -2571,7 +2571,7 @@
           "file": "05.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "T′^μ_ν=(∂x′^μ/∂x^α)(∂x^β/∂x′_ν) T^α_β",
+          "formula": "T′^μ_ν=(∂x′^μ/∂x^α)(∂x^β/∂x′^ν) T^α_β",
           "q": "After contracting the mixed tensor T^μ_ν (summing over μ=ν), how many free indices remain?",
           "key": "16-c9479480"
         },
@@ -2580,7 +2580,7 @@
           "file": "06.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "(py′)′+[q+λw]y=0；∫yₙyₘ·w dx=0（n≠m）",
+          "formula": "(py′)′+[q+λw]y=0. For λₙ≠λₘ, ∫yₙ* yₘ w dx=0.",
           "q": "What is the weighted inner product of eigenfunctions belonging to different eigenvalues?",
           "key": "16-4f2dd69e"
         },
@@ -2598,7 +2598,7 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "F(s)=∫₀^∞f(t)e^(−st)dt；d/dt→s",
+          "formula": "F(s)=∫₀^∞f(t)e^(−st)dt, L[f′](s)=sF(s)−f(0⁺).",
           "q": "What is the real part of the pole corresponding to f(t)=e^(−3t) (include the sign)?",
           "key": "16-4002174b"
         },
@@ -2617,7 +2617,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "P_l(cosθ) and Y_lm；J_m(kr)；H_n(ξ)",
-          "q": "If the radius of a circular membrane doubles (everything else unchanged), the fundamental frequency becomes what fraction of the original?",
+          "q": "If the membrane radius doubles at fixed wave speed, what is the new fundamental frequency divided by the old one (enter a decimal)?",
           "key": "16-c5352e5a"
         },
         {
@@ -2696,7 +2696,7 @@
           "stage": "Introductory",
           "kind": "lesson",
           "formula": "error ≈ C·Δt (first-order global error model)",
-          "q": "In a first-order method, reducing the step size to 1/4 shrinks the expected error to 1/n of its original value: what is n?",
+          "q": "In a first-order method, reducing the step size to 1/4 shrinks the expected error to 1/n of its original value. What is n?",
           "key": "17-1"
         },
         {
@@ -2705,7 +2705,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "p_(n+1)=p_n−kq_nΔt; q_(n+1)=q_n+p_(n+1)Δt/m",
-          "q": "With the same initial values and Δt=0.2, what is q₁?",
+          "q": "With the same initial values and Δt = 0.2, what is q₁?",
           "key": "17-42a5559c"
         },
         {
@@ -2714,7 +2714,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "∇²φ≈(φᵢ₊₁ⱼ+φᵢ₋₁ⱼ+φᵢⱼ₊₁+φᵢⱼ₋₁−4φᵢⱼ)/h²",
-          "q": "If the grid spacing is halved, the truncation error of a second-order difference scheme becomes approximately what fraction of its original value?",
+          "q": "In the asymptotic regime, halve the mesh spacing of a second-order scheme. What is the ratio of new to old truncation error magnitudes (enter a decimal)?",
           "key": "17-18fa3cac"
         },
         {
@@ -2722,7 +2722,7 @@
           "file": "05.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Velocity-Verlet: x(t+Δt)=x+vΔt+FΔt²/(2m)",
+          "formula": "Velocity Verlet uses x₁=x₀+v₀Δt+a₀Δt²/2 and v₁=v₀+(a₀+a₁)Δt/2, where aᵢ=F(xᵢ)/m.",
           "q": "10⁶ steps at 1 fs each correspond to how long a simulation time (ns)?",
           "key": "17-d0caaa64"
         },
@@ -2749,8 +2749,8 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "fixed seed → deterministic pseudorandom sequence; locked dependencies → consistent environment",
-          "q": "Running the same Monte Carlo program twice with the same seed: are the two pseudorandom sequences identical (yes = 1, no = 0)?",
+          "formula": "Record the generator algorithm, version, seed and draw order to reproduce a specific pseudorandom sequence.",
+          "q": "With the same generator version and algorithm, seed, draw order and parameters, are the pseudorandom sequences identical (yes=1, no=0)?",
           "key": "17-550877ab"
         },
         {
@@ -2758,7 +2758,7 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "acceptance probability α=min(1, e^(−βΔE))",
+          "formula": "For symmetric proposals α=min(1,e^(−βΔE)), with β=1/(k_BT).",
           "q": "What is the acceptance probability of a proposal that lowers the energy (ΔE<0)?",
           "key": "17-e8c6a761"
         },
@@ -2915,7 +2915,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "u_c=√(Σ(∂f/∂xᵢ)²uᵢ²+2Σ covariance terms); U=k·u_c",
-          "q": "The k=2 expanded uncertainty corresponds to a confidence level of about how many percent?",
+          "q": "Under a normal approximation with large effective degrees of freedom, about what percentage is covered by k=2 (nearest integer)?",
           "key": "18-41cb4468"
         },
         {
@@ -2950,8 +2950,8 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "σ_N=√N; χ²=Σ(oᵢ−eᵢ)²/eᵢ; ν=N_data−N_parameters",
-          "q": "What is the statistical error on 900 counts? (numbers only)",
+          "formula": "For Poisson counts σ_N=√μ, often estimated by √n from observation n. Pearson χ²=Σ(oᵢ−eᵢ)²/eᵢ.",
+          "q": "What is the statistical error on 900 counts?",
           "key": "18-9dc63350"
         },
         {
@@ -3020,8 +3020,8 @@
           "file": "01.html",
           "stage": "Introductory",
           "kind": "lesson",
-          "formula": "Re=ρUL/μ",
-          "q": "With ρ=1000, U=0.01, L=0.001, and μ=0.001, what is Re?",
+          "formula": "Re=ρUL/μ=UL/ν, with kinematic viscosity ν=μ/ρ",
+          "q": "Find Re for ρ=1000 kg/m³, U=0.01 m/s, L=0.001 m, and μ=0.001 Pa·s.",
           "key": "19-59355cd3"
         },
         {
@@ -3047,7 +3047,7 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "δ≈(νx/U)^(1/2) (flat-plate laminar flow); separation point: zero wall shear stress",
+          "formula": "Laminar flat plate at zero pressure gradient, δ₉₉≈5√(νx/U) where u(x,δ₉₉)=0.99U",
           "q": "If the distance traveled along the flat plate becomes 4 times as large, by what factor does the laminar boundary-layer thickness grow?",
           "key": "19-bea30e3a"
         },
@@ -3074,7 +3074,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "ρ(∂v/∂t+v·∇v)=−∇p+μ∇²v+ρg",
+          "formula": "ρ[∂v/∂t+(v·∇)v]=−∇p+μ∇²v+ρg, ∇·v=0",
           "q": "For water with ρ=1000 kg/m³, U=0.01 m/s, L=0.01 m, and μ=0.001 Pa·s, what is the inertial-to-viscous scale ratio Re?",
           "key": "19-3e241e66"
         },
@@ -3083,7 +3083,7 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Γ=∮v·dl; Kelvin: DΓ/Dt=0 (inviscid, barotropic); capillary rise h=2γcosθ/(ρgr)",
+          "formula": "Γ=∮v·dl, DΓ/Dt=0 on a material loop in smooth inviscid barotropic flow with conservative body forces. Capillary height h=2γcosθ/(ρgr)",
           "q": "How far, in mm, does water (γ=0.072 N/m) rise in a fully wetting tube of radius 0.1 mm (take g=10, three significant figures)?",
           "key": "19-a97f874a"
         },
@@ -3092,8 +3092,8 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Re=ρvL/μ≪1; Stokes drag F=6πηav",
-          "q": "The Reynolds number of a swimming bacterium is of order 10 to what negative power?",
+          "formula": "Re=ρvL/η≪1, Stokes drag on a sphere F=6πηav, with dynamic viscosity η",
+          "q": "A 2 μm swimmer moves at 50 μm/s in water with kinematic viscosity ν=10⁻⁶ m²/s. Using its length for L and writing Re=10^(−n), find n.",
           "key": "19-10056f64"
         },
         {
@@ -3101,7 +3101,7 @@
           "file": "10.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "RT growth rate σ=√(A·gk); KH set by the competition of shear and surface tension",
+          "formula": "For two deep layers with denser fluid above, A=(ρtop−ρbottom)/(ρtop+ρbottom). Inviscid RT growth without surface tension gives σ=√(Agk).",
           "q": "In which configuration does the RT instability occur (heavy fluid on top=1, light fluid on top=2)?",
           "key": "19-996d18cd"
         }
@@ -3143,7 +3143,7 @@
           "file": "01.html",
           "stage": "Introductory",
           "kind": "lesson",
-          "formula": "x_(n+1)=rx_n(1−x_n); stability requires |f′(x*)|<1",
+          "formula": "x_(n+1)=rx_n(1−x_n). A slope magnitude below 1 implies local attraction, above 1 implies repulsion, and at 1 the linear test is inconclusive.",
           "q": "For r=2.5, what is the nonzero fixed point x*?",
           "key": "20-623a1ebe"
         },
@@ -3171,7 +3171,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "ẋ=f(x): near a fixed point ẋ≈Df(x*)(x−x*)",
-          "q": "Along the direction with linearized eigenvalue λ=+2 (s⁻¹), by what factor is a small perturbation amplified after 1 s (e²≈7.4)?",
+          "q": "For a linearized mode with eigenvalue +2 s⁻¹, by what factor does a small perturbation grow after 1 s? Round to one decimal place.",
           "key": "20-2c5145d0"
         },
         {
@@ -3189,7 +3189,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "KdV: u_t+6uu_x+u_xxx=0; soliton u=2κ²sech²[κ(x−4κ²t)]",
-          "q": "The KdV soliton speed grows as which power of the amplitude parameter κ?",
+          "q": "As which power of the inverse width parameter κ does the KdV soliton speed grow?",
           "key": "20-5457b92a"
         },
         {
@@ -3197,7 +3197,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "ẋ=r−x² (saddle-node); ẋ=rx−x² (transcritical); ż=(r+i)z−|z|²z (Hopf)",
+          "formula": "Saddle-node ẋ=r−x², transcritical ẋ=rx−x², supercritical pitchfork ẋ=rx−x³, supercritical Hopf ż=(r+i)z−|z|²z",
           "q": "What is the direct product of a Hopf bifurcation (limit cycle = 1, fixed point disappears = 2; enter 1 or 2)?",
           "key": "20-f27299a2"
         },
@@ -3206,8 +3206,8 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "D=−d lnN/d lnε; Kaplan–Yorke D_KY=j+Σλᵢ/|λ_(j+1)|",
-          "q": "What is the fractal dimension of the Lorenz attractor, approximately (two decimal places)?",
+          "formula": "D_box=lim(ε→0) ln N(ε)/ln(1/ε), D_KY=j+Sⱼ/|λ_(j+1)|, with Sⱼ the sum of the j largest exponents",
+          "q": "The classic Lorenz system has approximate Lyapunov exponents 0.906, 0, and −14.57. Find its Kaplan–Yorke dimension to two decimal places.",
           "key": "20-efd95f76"
         },
         {
@@ -3215,7 +3215,7 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "KAM: nonresonant tori survive under small perturbations; Chirikov resonance-overlap criterion",
+          "formula": "For sufficiently smooth nondegenerate nearly integrable systems, KAM gives persistence of Diophantine tori under sufficiently small Hamiltonian perturbations.",
           "q": "According to the KAM theorem, under small perturbations nonresonant tori (mostly survive = 1, all destroyed = 2)?",
           "key": "20-53b99ad1"
         },
@@ -3224,7 +3224,7 @@
           "file": "10.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "dθᵢ/dt=ωᵢ+(K/N)Σ sin(θⱼ−θᵢ); K_c=2σ (Lorentzian frequency spectrum)",
+          "formula": "dθᵢ/dt=ωᵢ+(K/N)Σⱼsin(θⱼ−θᵢ), r exp(iψ)=Σⱼexp(iθⱼ)/N. A Lorentzian half-width at half maximum σ gives K_c=2σ.",
           "q": "For Lorentzian frequency width σ=1, what is the Kuramoto synchronization threshold K_c?",
           "key": "20-fa9b3d5a"
         },
@@ -3233,7 +3233,7 @@
           "file": "11.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "mean degree ⟨k⟩; small world: high clustering + short paths",
+          "formula": "For a simple undirected graph, mean degree ⟨k⟩=2E/N for E edges and N nodes. Small worlds combine high clustering with short mean paths.",
           "q": "At what mean degree does the ER random graph develop a giant component?",
           "key": "20-e847b62b"
         },
@@ -3242,8 +3242,8 @@
           "file": "12.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Turing condition: a band of unstable wavelengths",
-          "q": "Which diffusion ratio do Turing patterns require (activator slow / inhibitor fast = 1, equal = 2)?",
+          "formula": "M(k)=J−k²diag(Dᵤ,Dᵥ), σ(k) is the largest real part among eigenvalues of M(k). Require σ(0)<0 and σ(k)>0 for some k>0.",
+          "q": "In the classical two-component activator–inhibitor model, which case can produce a Turing instability (slower activator and faster inhibitor = 1, equal diffusivities = 2)?",
           "key": "20-06f60a46"
         },
         {
@@ -3260,7 +3260,7 @@
           "file": "14.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "ẍ+δẋ+βx+x³=F·cos ωt",
+          "formula": "ẍ+δẋ+βx+x³=F cos(ωt), V(x)=βx²/2+x⁴/4. Two wells occur for β<0.",
           "q": "Under strong forcing, which long-term behavior can the Duffing oscillator reach (chaos = 1, purely periodic = 2)?",
           "key": "20-712513bb"
         }
@@ -3312,7 +3312,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "|Φ+〉=(|00〉+|11〉)/√2；ρ_A=Tr_Bρ=I/2",
-          "q": "What is the probability of obtaining 01 when this state is measured in the computational basis?",
+          "q": "When |Φ+〉 is measured directly in the computational basis, what is the probability of 01?",
           "key": "21-b9d7420b"
         },
         {
@@ -3321,7 +3321,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "H=2^(−1/2)[[1,1],[1,−1]]；{single-qubit gates, CNOT} universal",
-          "q": "What is the probability of obtaining 0 when measuring Z on (|0⟩+|1⟩)/√2?",
+          "q": "Measure (|0⟩+|1⟩)/√2 in the Z basis. What is the probability of reading bit 0, corresponding to Z eigenvalue +1?",
           "key": "21-85719a55"
         },
         {
@@ -3329,7 +3329,7 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "ρ₀₁(t)=ρ₀₁(0)e^(−t/T₂)",
+          "formula": "In the exponential decay model, |ρ₀₁(t)|=|ρ₀₁(0)|e^(−t/T₂), 1/T₂=1/(2T₁)+1/Tφ",
           "q": "At t=2T₂ the off-diagonal element decays to what fraction of its original value?",
           "key": "21-b8204450"
         },
@@ -3374,8 +3374,8 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "eavesdropping introduces a 25% error rate；security threshold about 11% (one-way error correction)",
-          "q": "An eavesdropper measures BB84 in a random basis: what error rate in percent is introduced?",
+          "formula": "Matching-basis probability P=1/2 for independent uniform choices. Sample QBER Q=mismatches divided by tested bits.",
+          "q": "Each party independently chooses Z or X with equal probability. What is the probability in percent that both choose Z?",
           "key": "21-0c86c9cd"
         },
         {
@@ -3401,7 +3401,7 @@
           "file": "12.html",
           "stage": "Advanced topic",
           "kind": "lesson",
-          "formula": "VQE：E(θ)≥E₀ variational；tomography needs O(d²) measurements",
+          "formula": "In VQE, E(θ)=Tr[ρ(θ)H]≥E₀. A general d-dimensional density matrix has d²−1 real parameters.",
           "q": "The energy expectation value of VQE relative to the true ground state is (upper bound=1, lower bound=2)?",
           "key": "21-ff045cca"
         }
@@ -3453,7 +3453,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "H_e(R)φ_n(r;R)=E_n(R)φ_n(r;R)",
-          "q": "With the same force constant, the reduced mass increases 4-fold: by what number is the original vibrational frequency divided?",
+          "q": "With the same force constant, the reduced mass becomes 4 times larger: by what number is the original vibrational frequency divided?",
           "key": "22-c4f37f62"
         },
         {
@@ -3461,8 +3461,8 @@
           "file": "03.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "k≈(kBT/h)e^(−Ea/RT) (Eyring form)",
-          "q": "For Ea=50 kJ/mol, raising the temperature from 300 K to 310 K multiplies the rate by roughly what factor?",
+          "formula": "Eyring equation with transmission coefficient 1, k=(k_BT/h)exp[−ΔG‡/(RT)], ΔG‡=ΔH‡−TΔS‡",
+          "q": "Use constant ΔH‡=50 kJ/mol and constant activation entropy with R=8.314 J/(mol·K). Find the Eyring rate ratio k₂/k₁ from 300 K to 310 K to two decimal places.",
           "key": "22-f3fa188b"
         },
         {
@@ -3471,7 +3471,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "ν̄=(1/2πc)√(k/μ)",
-          "q": "Approximately where, in cm⁻¹, is the C–H stretching absorption band?",
+          "q": "Use k=500 N/m, reduced mass 1.56×10⁻²⁷ kg, and c=3.00×10¹⁰ cm/s for C–H stretching. Find the wavenumber in cm⁻¹ to the nearest hundred.",
           "key": "22-d99eaddb"
         },
         {
@@ -3498,7 +3498,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "HF: variational over a Slater determinant; DFT: E=E[ρ] (HK theorem)",
-          "q": "The full wave function of 3 electrons depends on how many spatial coordinates, and the density on how many (the two numbers are 9 and 3; enter only the second)?",
+          "q": "In three dimensions, integrate the probability density of a three-electron wave function over two electrons’ positions and sum over spin. How many continuous spatial coordinates remain in the electron density?",
           "key": "22-b3778472"
         },
         {
@@ -3507,7 +3507,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "pump–probe Δt scan; bond vibration period ~10⁻¹⁴ s",
-          "q": "What is the typical order of magnitude of a chemical bond vibration period in fs (take 30)?",
+          "q": "A vibration completes five cycles in 0.15 ps. What is its period in fs?",
           "key": "22-8adb4b25"
         },
         {
@@ -3516,7 +3516,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "London dispersion: U=−C₆/R⁶; F_R=−6C₆/R⁷; hydrogen bonds: 10–40 kJ/mol",
-          "q": "About how many eV is a typical hydrogen-bond energy (one decimal place)?",
+          "q": "A hydrogen bond has energy 19.3 kJ/mol. Using 1 eV per bond equivalent to 96.5 kJ/mol, find the energy in eV per bond to one decimal place.",
           "key": "22-70bf9925"
         },
         {
@@ -3566,7 +3566,7 @@
           "file": "01.html",
           "stage": "Introductory",
           "kind": "lesson",
-          "formula": "Bρ=p/|q|",
+          "formula": "Bρ=p/|q|. For |q|=Ze, p[GeV/c]≈0.2998 Z B[T] ρ[m].",
           "q": "The momentum triples while charge and radius are unchanged; by what factor does the magnetic field increase?",
           "key": "23-ce2b79fa"
         },
@@ -3575,7 +3575,7 @@
           "file": "02.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Σ_out=MΣ_inMᵀ; ε=√detΣ",
+          "formula": "Σ_out=MΣ_inMᵀ；ε=√detΣ",
           "q": "With x=1 mm, x′=2 mrad, and drift L=1 m, what is the final position in mm?",
           "key": "23-ae898ad5"
         },
@@ -3584,7 +3584,7 @@
           "file": "03.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "U₀[eV]≈88.5·E[GeV]⁴/ρ[m] (electrons)",
+          "formula": "Electron radiation loss per turn U₀[keV]≈88.5 E[GeV]⁴/ρ[m]",
           "q": "If the electron energy doubles (bending radius unchanged), by what factor does the loss per turn change?",
           "key": "23-4893cc3b"
         },
@@ -3593,8 +3593,8 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "f_rf=h·f_rev; energy gain qV cosφ_s",
-          "q": "With harmonic number 35640 and revolution frequency 11 kHz, what is the RF frequency in MHz, approximately?",
+          "formula": "f_RF=h f_rev, with energy gain qV sinφ_s per passage in the sine-voltage convention",
+          "q": "A ring has harmonic number 35640 and revolution frequency 11.000 kHz. Find the RF frequency to the nearest MHz.",
           "key": "23-826f9d8f"
         },
         {
@@ -3612,7 +3612,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "λ_r=λ_u(1+K²/2)/(2γ²)",
-          "q": "If the electron energy doubles (K unchanged), what fraction of the original resonance wavelength remains?",
+          "q": "The total electron energy doubles at fixed undulator period and K. What is the new resonance wavelength divided by the original one?",
           "key": "23-dfd3afbe"
         },
         {
@@ -3620,7 +3620,7 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "σ(s)=√(β(s)·ε); stability condition |Tr(M)|≤2",
+          "formula": "Without dispersion σ(s)=√[β(s)ε]. For an uncoupled one-turn matrix with det M=1, |Tr M|<2 gives bounded stable motion.",
           "q": "With β=10 m and geometric emittance 10⁻⁸ m·rad, what is the rms beam size in mm, approximately (one decimal place)?",
           "key": "23-5e852152"
         },
@@ -3629,8 +3629,8 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "synchrotron frequency Ω_s=hω₀√(qV|ηcosφ_s|/(2πE)); bucket height ΔE_max",
-          "q": "The order of magnitude of the LHC harmonic number (27 km ring, 400 MHz) is 10 to what power?",
+          "formula": "Near a stable phase Ω_s=ω₀√[h|qVη cosφ_s|/(2πβ²E)], where ω₀ is angular revolution frequency, β=v/c and E is total energy",
+          "q": "For circumference 27 km, RF frequency 400 MHz and particle speed about 3×10⁸ m/s, write the harmonic number as a×10ⁿ with 1≤a<10. Find n.",
           "key": "23-435dabdd"
         },
         {
@@ -3638,8 +3638,8 @@
           "file": "09.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "coherent tune shift ΔQ∝N/ε; wakefield impedance Z∥",
-          "q": "When the beam intensity doubles, by what factor does the space-charge tune shift change?",
+          "formula": "For fixed beam shape and lattice, direct incoherent space-charge tune shift ΔQ_sc∝−N/(εβ²γ³), using geometric emittance ε",
+          "q": "At fixed beam shape, energy and geometric emittance, by what factor does the magnitude of the direct incoherent space-charge tune shift change when particle count doubles?",
           "key": "23-77734fef"
         }
       ],
@@ -3698,8 +3698,8 @@
           "file": "03.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "single-junction η_SQ≈33.7% (band gap≈1.34 eV, AM1.5)",
-          "q": "About what percentage is the Shockley–Queisser limit efficiency of an ideal single-junction cell?",
+          "formula": "η=max_V[VJ(V)]/P_in. The ideal single-junction limit under unconcentrated AM1.5G illumination is about 33%–34%.",
+          "q": "An ideal single-junction detailed-balance calculation gives maximum output power density 337 W/m² for incident power density 1000 W/m². What is the efficiency in percent?",
           "key": "24-bea103b3"
         },
         {
@@ -3716,7 +3716,7 @@
           "file": "05.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "E=½CV²; battery specific energy≈ΔG/active mass",
+          "formula": "Capacitor energy U=CV²/2. At fixed temperature and pressure, maximum reversible electrical work per mass on discharge is w_max=−ΔG/m, with m the chosen system mass.",
           "q": "Gasoline has a specific energy of about 46 MJ/kg and lithium-ion batteries about 0.7 MJ/kg — by about what factor do they differ?",
           "key": "24-e21112cc"
         },
@@ -3726,7 +3726,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "U-235 fission about 200 MeV/nucleus; D–T fusion 17.6 MeV/reaction",
-          "q": "What is the order of magnitude of the energy from complete fission of 1 g of U-235 (in units of 10¹⁰ J)?",
+          "q": "Use Avogadro’s constant 6.02×10²³ mol⁻¹, 1 MeV=1.602×10⁻¹³ J, and 200 MeV per fission. For complete fission of 1 g of U-235, give the energy in units of 10¹⁰ J to the nearest integer.",
           "key": "24-98efd458"
         },
         {
@@ -3734,8 +3734,8 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "Newton's law of cooling q=hAΔT; radiation P=εσA·T⁴",
-          "q": "If a blackbody's surface temperature doubles, by what factor does its total radiated power change?",
+          "formula": "P_conv=hA(T_s−T_air), P_rad,net=εσA(T_s⁴−T_sur⁴), with absolute temperatures in K",
+          "q": "For a fixed-area blackbody, by what factor does total emitted power change when absolute temperature doubles?",
           "key": "24-536648fc"
         },
         {
@@ -3743,8 +3743,8 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "subthreshold swing S=ln10·k_BT/q≈60 mV/dec",
-          "q": "About what is the subthreshold swing limit of a transistor at room temperature, in mV/dec?",
+          "formula": "For a conventional thermionic MOSFET, S=dV_G/d(log₁₀I_D)=n ln(10)k_BT/q, about 60 mV/dec at 300 K for ideality factor n=1",
+          "q": "For a conventional thermionic MOSFET at 300 K with n=1 and k_BT/q≈25.85 mV, find S to the nearest mV/dec.",
           "key": "24-cec45474"
         },
         {
@@ -3753,7 +3753,7 @@
           "stage": "Undergraduate core",
           "kind": "lesson",
           "formula": "GMR: resistance depends on parallel/antiparallel magnetization; in a local isotropic low-loss model, ε_r<0 and μ_r<0 can give negative refraction",
-          "q": "Which kind of product was GMR technology first used in (hard-disk read head = 1; battery = 2)?",
+          "q": "Which device uses GMR to sense weak fields from recorded bits (hard-disk read head = 1, ordinary battery = 2)?",
           "key": "24-64cd3193"
         }
       ],
@@ -3803,7 +3803,7 @@
           "file": "02.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "d=(mean_A−mean_B)/pooled standard deviation",
+          "formula": "For two independent groups d=(mean_A−mean_B)/s_p, s_p²=[(n_A−1)s_A²+(n_B−1)s_B²]/(n_A+n_B−2)",
           "q": "With a mean difference of 8 points and a pooled standard deviation of 16 points, what is d?",
           "key": "25-513f78c5"
         },
@@ -3812,7 +3812,7 @@
           "file": "03.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "s∝t² (kinematic signature of uniform acceleration)",
+          "formula": "For constant acceleration from rest, s=at²/2. Displacement in the nth equal interval is Δsₙ=a(Δt)²(2n−1)/2.",
           "q": "Starting from rest with uniform acceleration, how many times larger is the displacement in the 2nd second than in the 1st second?",
           "key": "25-465c7fe8"
         },
@@ -3821,8 +3821,8 @@
           "file": "04.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "fringe shift Δm=2L(v²/c²)/λ",
-          "q": "About how many fringes of shift were expected in this experiment?",
+          "formula": "For equal arms rotated through 90° in a simple stationary-ether model, Δm≈(2L/λ)(v/c)² at v≪c",
+          "q": "Using the example parameters, how many fringes of shift does the simple ether model predict after a 90° rotation? Round to one decimal place.",
           "key": "25-0eccf780"
         },
         {
@@ -3839,8 +3839,8 @@
           "file": "06.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "authors per paper in a large collaboration ~10³ (empirical, particle physics)",
-          "q": "The number of authors per paper in a modern particle-physics large collaboration is of order 10 to what power?",
+          "formula": "Distinguish computational reproducibility, which reuses data and analysis steps, from replication with independent data.",
+          "q": "A collaboration paper lists 5200 authors. Write the count as a×10ⁿ with 1≤a<10. What is n?",
           "key": "25-6cc0397b"
         },
         {
@@ -3848,8 +3848,8 @@
           "file": "07.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "mg=6πηrv (with Stokes-drag correction); scattering count rate ∝1/sin⁴(θ/2)",
-          "q": "In the Franck–Hertz experiment, what is the approximate first excitation potential of mercury, in eV?",
+          "formula": "At terminal speed without a field, 6πηrv=(ρoil−ρair)(4πr³/3)g. Rutherford differential cross section dσ/dΩ∝1/sin⁴(θ/2)",
+          "q": "In a mercury-vapor experiment adjacent current minima are separated by 4.9 V. How much extra kinetic energy does an electron gain in eV?",
           "key": "25-723a2949"
         },
         {
@@ -3857,7 +3857,7 @@
           "file": "08.html",
           "stage": "Undergraduate core",
           "kind": "lesson",
-          "formula": "testability = falsifiability; paradigm = shared exemplars for problem-solving",
+          "formula": "Popper proposed falsifiability as a demarcation criterion. Kuhn’s paradigms include shared exemplars, concepts, and research standards.",
           "q": "What, for Popper, is the criterion of a theory's scientific character (falsifiability = 1, endorsement by authority = 2)?",
           "key": "25-a6c73862"
         }

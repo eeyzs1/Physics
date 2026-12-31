@@ -29,7 +29,7 @@ class PageInfo(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.ids, self.labels, self.links = [], [], []
-        self.keys, self.answers, self.demos = [], [], []
+        self.keys, self.answers, self.demos, self.ranges = [], [], [], []
         self.lang, self.h1_count = None, 0
         self.feed(text)
 
@@ -52,6 +52,11 @@ class PageInfo(HTMLParser):
             self.keys.append(attrs.get("data-key"))
         if "quiz" in classes:
             self.answers.append(numeric_answer(attrs.get("data-answer"), "quiz"))
+        if tag == "input" and attrs.get("type") == "range":
+            lo, hi, step, value = (numeric_answer(attrs.get(key), "lab " + key)
+                                   for key in ("min", "max", "step", "value"))
+            require(lo < hi and lo <= value <= hi and step > 0, ("invalid lab range", attrs))
+            self.ranges.append((lo, hi, step, value))
         if "lab" in classes:
             self.demos.append(attrs.get("data-demo"))
 
@@ -123,6 +128,7 @@ def check_structure(root=ROOT):
             require(info.h1_count == 1 and "main" in info.ids, (path, "heading/main"))
             require(len(info.ids) == len(set(info.ids)), (path, "duplicate HTML ids"))
             require(set(info.labels) <= set(info.ids), (path, "label without input"))
+            require(len(info.ranges) == len(info.demos), (path, "missing lab control"))
             require(info.keys == progress, (path, "progress differs from manifest"))
             if re.fullmatch(r"\d{2}\.html", path.name):
                 require(len(info.answers) == 2, (path, "expected two assembled quizzes"))
@@ -136,6 +142,7 @@ def check_structure(root=ROOT):
         require(infos[zh].keys == infos[en].keys, (zh, en, "bilingual progress"))
         require(infos[zh].answers == infos[en].answers, (zh, en, "bilingual answers"))
         require(infos[zh].demos == infos[en].demos, (zh, en, "bilingual demos"))
+        require(infos[zh].ranges == infos[en].ranges, (zh, en, "bilingual lab controls"))
     folders = [[zh["folder"], en["folder"]] for zh, en in
                zip(manifests["zh"]["fields"], manifests["en"]["fields"])]
     for script in (root / "assets/course.js", root / "en/assets/course.js"):
@@ -174,6 +181,100 @@ QUIZ_CHECK = """feedback => {
  });
  return errors;
 }"""
+
+
+# Exercise every reachable stop in the real offline SVG. Check physical examples
+# against known results separately from the generic finite-value checks.
+LAB_CHECK = """lab => {
+ const input = lab.querySelector('input'), result = lab.querySelector('.lab-result');
+ const svg = lab.querySelector('svg'), mode = lab.dataset.demo;
+ const [lo,hi,step] = [input.min,input.max,input.step].map(Number);
+ const stops = Math.round((hi-lo)/step);
+ if (!(stops > 0 && stops <= 10000)) return 'invalid number of stops';
+ const examples = {
+  units: [-4,'-1.000 m/s'], motion: [6,'24.0 m'], wave: [5,'0.40 m'],
+  gas: [600,'1.414'], field: [-2,'-200 μN'], refraction: [30,'19.47°'],
+  relativity: [0.60,'1.250 s'], quantum: [3,'Eₙ/E₁ = 9'], spectrum: [2,'620.0 nm'],
+  phase: [0.75,'M/M₀ = 0.500'], decay: [3,'125.000'], collision: [0.11,'22 / 200'],
+  screening: [4,'N_D/N_D₀ = 0.500'], universe: [2,'F/F₀ = 0.2500'],
+  seismic: [42,'Δt = 7.00 s'], diffusion: [2,'2.000 μm'], ode: [0,'1.00000'],
+  numerical: [2,'0.01563'], measurement: [16,'0.500 mm']
+ };
+ const sample = examples[mode];
+ if (!sample) return 'missing physical example for ' + mode;
+ let exercised = false;
+ for (let i=0; i<=stops; i++) {
+  input.value = String(lo+i*step);
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  const v = input.valueAsNumber, text = result.textContent;
+  if (!svg.firstElementChild || !text || Number(lab.querySelector('output').value) !== v ||
+      /NaN|Infinity|undefined/.test(text + svg.innerHTML)) return {v,text};
+  if (v === sample[0]) {
+   if (!text.includes(sample[1])) return {mode,v,text,sample};
+   exercised = true;
+  }
+  // Recover quantities from the drawing so a correct caption cannot mask a bad scale.
+  const lines = svg.querySelectorAll('line');
+  const dx = el => el.x2.baseVal.value - el.x1.baseVal.value;
+  const dy = el => el.y2.baseVal.value - el.y1.baseVal.value;
+  const near = (a,b) => Math.abs(a-b) < 1e-4;
+  const lastPoint = () => {
+   const pl = svg.querySelectorAll('polyline');
+   const points = pl[pl.length-1].points;
+   return points.getItem(points.length-1);
+  };
+  if (mode === 'motion') {
+   const distance = (190-lastPoint().y)*40/150;
+   if (!near(distance, 0.5*(v/2)*4**2)) return {mode,v,distance};
+  }
+  if (mode === 'wave') {
+   const wavelength = dx(lines[2])*4/520;
+   if (!near(wavelength*v,2)) return {mode,v,wavelength};
+  }
+  if (mode === 'field' && (v===0 ? lines.length!==2 : !near(dx(lines[2])/21,v)))
+   return {mode,v,text};
+  if (mode === 'refraction') {
+   const sine = ray => dx(ray)/Math.hypot(dx(ray),dy(ray));
+   if (!near(sine(lines[1]), Math.sin(v*Math.PI/180)) ||
+       !near(sine(lines[1]), 1.5*sine(lines[2]))) return {mode,v,text};
+  }
+  if (mode === 'spectrum') {
+   const gap = lines[0].y1.baseVal.value-lines[1].y1.baseVal.value;
+   if (!near(gap/14,v) || !near(dy(lines[5]),gap)) return {mode,v,gap};
+  }
+  if (mode === 'numerical') {
+   const euler = (190-lastPoint().y)/150;
+   if (!near(euler, (1-1/v)**(3*v))) return {mode,v,euler};
+  }
+  if (mode === 'collision') {
+   const area = rect => rect.width.baseVal.value * rect.height.baseVal.value;
+   const filled = Array.from(svg.querySelectorAll('rect.detected')).reduce((sum,r) => sum+area(r),0);
+   const background = Array.from(svg.querySelectorAll('rect:not(.detected)')).reduce((sum,r) => sum+area(r),0);
+   if (!background || Math.abs(filled/background-v)>1e-9 ||
+       !text.includes(Math.round(200*v)+' / 200')) return {mode,v,text,filled,background};
+  }
+  if (mode === 'seismic') {
+   const [p,s] = Array.from(svg.querySelectorAll('circle'), el => el.cx.baseVal.value);
+   if (!(s > p && Math.abs((s-p)/26-v/6)<1e-5)) return {mode,v,p,s};
+  }
+  if (mode === 'quantum') {
+   const density = svg.querySelector('polyline').points;
+   let integral = 0;
+   for (let j=1; j<density.length; j++) {
+    const a=density.getItem(j-1), b=density.getItem(j);
+    integral += (b.x-a.x)/520 * (380-a.y-b.y)/150;
+   }
+   if (Math.abs(integral-1)>1e-5 || svg.querySelectorAll('circle').length!==v-1)
+    return {mode,v,integral};
+  }
+ }
+ return exercised ? null : 'unreachable physical example';
+}"""
+
+LAB_CLIPPING = """() => Array.from(document.querySelectorAll('.lab svg text')).filter(el => {
+ const b=el.getBBox(), view=el.ownerSVGElement.viewBox.baseVal;
+ return b.x<0 || b.y<0 || b.x+b.width>view.width || b.y+b.height>view.height;
+}).map(el=>el.textContent)"""
 
 
 def contrast(foreground, background):
@@ -249,7 +350,7 @@ def check_browser(root, audit, screenshots=False):
     _, editions, infos, counterparts = audit
     errors, requests = [], []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(headless=True, args=["--mute-audio"])
         context = browser.new_context(viewport={"width": 1280, "height": 900}, offline=True)
         page = context.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -275,16 +376,21 @@ def check_browser(root, audit, screenshots=False):
                     require(page.locator(".complete").first.is_checked(), (file, "progress not persisted"))
                     page.locator(".complete").first.uncheck()
                 for lab in page.locator(".lab").all():
-                    slider, old = lab.locator("input[type=range]"), lab.locator(".lab-result").inner_text()
-                    for value in ("1", "8", "10"):
-                        slider.fill(value)
-                        slider.dispatch_event("input")
-                        result = lab.locator(".lab-result").inner_text()
-                        drawing = lab.locator("svg").inner_html()
-                        require(drawing and not re.search(r"NaN|Infinity", result + drawing), (file, value))
-                    require(result != old, (file, "demo did not update"))
+                    slider = lab.locator("input[type=range]")
+                    slider.press("Home")
+                    start = lab.locator(".lab-result").inner_text()
+                    slider.press("ArrowRight")
+                    require(start and lab.locator(".lab-result").inner_text() != start,
+                            (file, "keyboard did not update lab"))
+                    failure = lab.evaluate(LAB_CHECK)
+                    require(failure is None, (file, "lab model", failure))
+                    clipped = page.evaluate(LAB_CLIPPING)
+                    require(not clipped, (file, "clipped SVG labels", clipped))
                 page.set_viewport_size({"width": 390, "height": 844})
                 require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ("mobile", file))
+                if infos[file].demos:
+                    clipped = page.evaluate(LAB_CLIPPING)
+                    require(not clipped, (file, "mobile clipped SVG labels", clipped))
                 page.set_viewport_size({"width": 1280, "height": 900})
                 if number % 100 == 0:
                     print(f"Checked {lang}: {number}/{len(pages)} pages", flush=True)
@@ -361,7 +467,7 @@ def write_reports(root, audit, report_date):
 - {pages} 页（中文 {len(editions['zh'])}、英文 {len(editions['en'])}），每版 {manifests['zh']['lesson_count']} 课；共 {quizzes} 道交互自测、{demos} 个演示。
 - 清单与实际页面、课程和项目数量、进度键、双语答案、语言映射一致；本地链接和锚点有效，HTML id 唯一，标签关联有效，资源可离线加载。
 - 离线 Chromium 逐页检查全部自测的空值、无效值、正确/错误/零值/符号及容差边界，抽查真实点击和回车；无脚本错误和网络请求。
-- 全部页面通过 1280 px 与 390 px 检查，全部演示在滑块最小、中间、最大值生成有限 SVG 数值。
+- 全部页面通过 1280 px 与 390 px 检查，全部演示通过键盘操作、滑块各档、物理样例与图内文字边界检查。
 - 完成标记刷新后保留；本地 HTTP 子目录下四个同时打开的中英课程/清单页双向同步，语言切换往返保持路径与进度，清空存储同步取消标记。
 - 禁用存储仍可答题和勾选；深色模式输入框、按钮、SVG 文字对比度至少 4.5:1；中英分类搜索通过。
 - 截图：home-desktop.png、lesson-desktop.png、lesson-mobile.png、advanced-mobile.png、dark-sample.png。
@@ -375,7 +481,7 @@ Date: {report_date}. Command: {command}.
 - {pages} pages ({len(editions['zh'])} Chinese, {len(editions['en'])} English), {manifests['en']['lesson_count']} lessons per edition, {quizzes} quizzes, {demos} diagrams.
 - Verified manifest paths/counts, progress keys, bilingual answers, language maps, local links/fragments, unique ids, labels, and offline assets.
 - Loaded every page in offline Chromium; tested every quiz with empty, invalid, correct/incorrect, zero, sign, and tolerance cases, plus representative real click/Enter actions. No script errors or network requests.
-- Checked every page at 1280 px and 390 px; checked all demos at slider minimum, intermediate, and maximum values.
+- Checked all pages at 1280 px and 390 px. Tested keyboard controls, every slider stop, physical examples and SVG label bounds for each diagram.
 - Verified reload persistence, live four-tab bilingual lesson/checklist synchronization under an HTTP project prefix, language round trips, storage-clear synchronization, and storage-disabled fallback.
 - Numeric inputs, buttons, and SVG labels pass 4.5:1 dark-mode contrast; taxonomy searches pass in both languages.
 - Screenshots: home-desktop.png, lesson-desktop.png, lesson-mobile.png, advanced-mobile.png, dark-sample.png.
